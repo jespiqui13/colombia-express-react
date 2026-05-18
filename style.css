@@ -1,0 +1,345 @@
+/* =========================================
+   1. RESETEO Y BASES
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+body {
+    background-color: #f5f5f5;
+    width: 100%;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Configuración para Material Symbols */
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+}
+
+/* =========================================
+   2. TOP BAR (Logo y Título)
+   ========================================= */
+.top-bar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #eee;
+    padding: 10px 0;
+}
+
+.top-container {
+    width: 100%;
+    padding: 0 15px; /* Pegado a la izquierda */
+    display: flex;
+    align-items: center;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand img {
+    height: 38px;
+    width: auto;
+}
+
+.brand h2 {
+    font-size: 1.1rem;
+    color: #34495e;
+    font-weight: 800;
+}
+
+/* =========================================
+   3. NAVBAR (Buscador y Acciones)
+   ========================================= */
+.navbar {
+    background-color: #ffffff;
+    padding: 12px 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    width: 100%;
+    padding: 0 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* --- MENÚ IZQUIERDO --- */
+.menu-item { position: relative; }
+.menu-trigger {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-weight: 700;
+}
+.menu-trigger .material-symbols-outlined { font-size: 30px; }
+
+/* --- BUSCADOR CENTRADO --- */
+.search-box {
+    flex: 0 1 700px;
+    display: flex;
+    position: relative;
+    margin: 0 25px;
+    align-items: center;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 12px 65px 12px 25px;
+    border: 1px solid #333;
+    border-radius: 30px;
+    outline: none;
+    height: 45px;
+}
+
+.search-btn {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: #34495e;
+    color: white;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* --- ACCIONES DERECHA --- */
+.user-actions { display: flex; align-items: center; gap: 20px; }
+
+.action-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid #ddd;
+    padding-left: 15px;
+    cursor: pointer;
+}
+.action-item .label { font-size: 0.7rem; color: #666; }
+.action-item .value { font-size: 0.85rem; font-weight: bold; }
+
+.icon-item { position: relative; cursor: pointer; display: flex; align-items: center; }
+.cart-count {
+    position: absolute; top: -6px; right: -10px;
+    background-color: #34495e; color: white;
+    font-size: 0.7rem; min-width: 18px; height: 18px;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+}
+
+/* =========================================
+   4. LÓGICA DE SUBMENÚS Y CASCADA
+   ========================================= */
+
+/* Estilo común para todos los submenús (Nivel 1 y Usuario) */
+.sub-menu, .menu-nivel-2 {
+    position: absolute;
+    background: white;
+    list-style: none;
+    min-width: 220px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    display: none;
+    z-index: 2000;
+    border-top: 3px solid #34495e;
+    padding: 5px 0;
+}
+
+/* El puente invisible para que no se cierre al mover el mouse */
+.sub-menu::before, .menu-nivel-2::before {
+    content: "";
+    position: absolute;
+    background: transparent;
+}
+
+/* Puente para submenús que bajan (Nivel 1) */
+.sub-menu::before {
+    top: -15px; left: 0; width: 100%; height: 15px;
+}
+
+/* Puente para submenús que van a la derecha (Nivel 2) */
+.menu-nivel-2::before {
+    top: 0; left: -15px; width: 15px; height: 100%;
+}
+
+/* Posicionamiento */
+.menu-item .sub-menu { top: 100%; left: 0; }
+.user-actions .sub-menu { top: 100%; right: 0; left: auto; }
+
+/* --- NIVEL 2 (Cascada lateral) --- */
+.tiene-sub-desplegable { position: relative; }
+
+.menu-nivel-2 {
+    top: -3px; /* Alinea con el borde superior del padre */
+    left: 100%; /* Despliega a la derecha */
+}
+
+/* Mostrar al hacer hover */
+.tiene-desplegable:hover > .sub-menu,
+.tiene-sub-desplegable:hover > .menu-nivel-2 {
+    display: block;
+}
+
+/* Estilo de los enlaces dentro de los menús */
+.sub-menu li a, .menu-nivel-2 li a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    font-size: 0.9rem;
+    color: #333;
+    transition: 0.2s;
+}
+
+.sub-menu li a:hover, .menu-nivel-2 li a:hover {
+    background-color: #f9f9f9;
+    color: #34495e;
+}
+
+/* Icono de flecha de Google */
+.icono-flecha {
+    font-size: 18px !important;
+    color: #888;
+}
+
+.tiene-sub-desplegable:hover > a .icono-flecha {
+    transform: translateX(3px);
+    color: #34495e;
+}
+
+/* ---------------------------------------------------------------------------------- */
+           .slider {
+            width: 100%;
+            max-width: 400px;
+            margin: auto;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .slides {
+            display: flex;
+            width: 100%;
+            animation: slide 10s infinite;
+        }
+
+        .slides img {
+            width: 70%;
+        }
+
+        @keyframes slide {
+            0% { margin-left: 0; }
+            33% { margin-left: -100%; }
+            66% { margin-left: -200%; }
+            100% { margin-left: 0; }
+        }
+
+        /* ---- PRODUCTOS ---- */
+        .productos {
+            padding: 40px;
+            text-align: center;
+        }
+
+        .productos h2 {
+            margin-bottom: 30px;
+        }
+
+        .grid-productos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .producto {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .producto:hover {
+            transform: translateY(-5px);
+        }
+
+        .producto img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .precio {
+            font-size: 22px;
+            font-weight: bold;
+            margin: 10px 0;
+            color: #e46a06;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 7px;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background: #208837;
+        }
+
+        /* ---- FOOTER ---- */
+        footer {
+            background: #222;
+            color: rgb(238, 231, 231);
+            text-align: center;
+            padding: 40px;
+            margin-top: 40px;
+        }
+        
+          .map-responsive {
+    position: relative;
+    overflow: hidden;
+    padding-bottom: 56.25%; /* 16:9 */
+    height: 0;
+  }
+  .map-responsive iframe{
+    position: absolute;
+    top:0;
+    left:0;
+    width:30%;
+    height:35%;
+    border:0;
+  }
+   footer {
+    background: #222;
+    color: #fff;
+    padding: 30px;
+    text-align: center;
+  }
+
+  .footer-social a {
+    color: white;
+    margin: 0 24px;
+    font-size: 35px;
+    transition: 0.3s;
+  }
+
+  .footer-social a:hover {
+    color: #00aaff;
+  }
