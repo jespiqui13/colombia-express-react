@@ -1,0 +1,19 @@
+/* Estilos específicos de App */
+.app {
+    width: 100%;
+    min-height: 100vh;
+    background-color: #f5f5f5;
+}
+
+.header-main {
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    .top-container,
+    .nav-container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+}
+
